@@ -131,6 +131,10 @@ echo 'apoc.initializer.neo4j.16=CREATE INDEX vulnerable_package_idFromProvider I
 # The following indexes should be automatically created by Neo4j
 echo 'apoc.initializer.neo4j.19=CREATE LOOKUP INDEX IF NOT EXISTS FOR ()-[r]-() ON EACH type(r)' >>/etc/neo4j/apoc.conf
 echo 'apoc.initializer.neo4j.20=CREATE LOOKUP INDEX IF NOT EXISTS FOR (n) ON EACH labels(n)' >>/etc/neo4j/apoc.conf
+echo 'apoc.initializer.neo4j.21=CREATE CONSTRAINT vulnerability_decision IF NOT EXISTS FOR (d:VulnerabilityDecision) REQUIRE (d.accountID,d.assetID,d.vulnID) IS UNIQUE' >>/etc/neo4j/apoc.conf
+echo 'apoc.initializer.neo4j.22=CREATE INDEX vulnerability_id IF NOT EXISTS FOR (v:Vulnerability) ON (v.vulnID)' >>/etc/neo4j/apoc.conf
+echo 'apoc.initializer.neo4j.23=CREATE INDEX finding_runtime_source IF NOT EXISTS FOR (f:Finding) ON (f.accountID,f.cloudAccountID,f.resourceID,f.findingSource)' >>/etc/neo4j/apoc.conf
+echo 'apoc.initializer.neo4j.24=CREATE INDEX snapshot_refresh IF NOT EXISTS FOR (v:Vulnerability) ON (v.snapshotRefreshAt)' >>/etc/neo4j/apoc.conf
 
 # Log only ERRORs until https://github.com/neo4j-contrib/neo4j-apoc-procedures/issues/3840 is fixed
 sed -i s/level=\"INFO\"/level=\"ERROR\"/g /etc/neo4j/user-logs.xml
